@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laiba Anwar — Graphic Designer Portfolio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts matching reference: Plus Jakarta Sans (Bold Geometric) + Dancing Script & Caveat (Handwritten Overlay) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            script: ['"Dancing Script"', 'cursive'],
+            hand: ['"Caveat"', 'cursive'],
+          },
+          colors: {
+            navyDeep: '#0F2952',
+            royalBlue: '#2A5CAA',
+            skyAccent: '#5E92E5',
+            slideBg: '#E4EEFF',
+            slideSoft: '#D5E4FC',
+            cardPill: '#C8DCFC',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #6E98DC 0%, #527EC9 50%, #446EB8 100%);
+      color: #0F2952;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Slide Card Aesthetic matching image_07c58d.jpg */
+    .slide-card {
+      background: linear-gradient(145deg, #EEF4FF 0%, #DCE8FD 55%, #CFE0FC 100%);
+      box-shadow: 0 22px 48px rgba(10, 28, 64, 0.24), 0 4px 12px rgba(15, 41, 82, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Script Name Overlay shadow so white cursive pops cleanly over dark navy "portfolio" */
+    .hero-script-overlay {
+      text-shadow: 0 4px 18px rgba(15, 41, 82, 0.55), 0 1px 3px rgba(15, 41, 82, 0.85);
+    }
+
+    /* Subtle hover lift for cards and posters */
+    .poster-frame {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .poster-frame:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 34px rgba(15, 41, 82, 0.25);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #DCE8FD;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #0F2952;
+      border-radius: 999px;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .slide-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen py-4 px-3 sm:py-8 sm:px-6 lg:px-10 selection:bg-navyDeep selection:text-white">
+
+  <!-- FLOATING TOP NAVIGATION PILL -->
+  <nav class="no-print max-w-6xl mx-auto mb-5 bg-white/85 backdrop-blur-md border border-white/60 rounded-2xl px-4 py-2.5 shadow-lg flex items-center justify-between gap-3 sticky top-3 z-40">
+    <a href="#hero" class="flex items-center gap-2.5">
+      <span class="w-9 h-9 rounded-xl bg-navyDeep text-white font-extrabold text-sm flex items-center justify-center shadow">LA</span>
+      <div class="leading-tight">
+        <span class="font-extrabold text-navyDeep text-sm block">LAIBA ANWAR</span>
+        <span class="text-[11px] font-semibold text-royalBlue block">Graphic Designer</span>
+      </div>
+    </a>
+
+    <div class="hidden md:flex items-center gap-1 text-xs font-bold text-navyDeep">
+      <a href="#hero" class="px-3 py-2 rounded-xl hover:bg-slideSoft transition">Home</a>
+      <a href="#about-skills" class="px-3 py-2 rounded-xl hover:bg-slideSoft transition">About & Skills</a>
+      <a href="#experience-services" class="px-3 py-2 rounded-xl hover:bg-slideSoft transition">Experience & Services</a>
+      <a href="#contact" class="px-3 py-2 rounded-xl hover:bg-slideSoft transition">Contact</a>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button onclick="openCvModal()" class="px-4 py-2 rounded-xl bg-navyDeep hover:bg-royalBlue text-white text-xs font-bold shadow transition cursor-pointer">
+        📄 View Full CV
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN PRESENTATION DECK CONTAINER -->
+  <main class="max-w-6xl mx-auto space-y-7">
+
+    <!-- =========================================================
+         SLIDE 1: HERO BANNER ("Graphic Designer" + "portfolio" + "Laiba Anwar")
+    ========================================================= -->
+    <section id="hero" class="slide-card rounded-3xl p-6 sm:p-10 md:p-14">
+      <!-- Organic Top-Right Wavy Blue Blob -->
+      <svg class="absolute top-0 right-0 w-64 sm:w-96 h-48 sm:h-64 pointer-events-none" viewBox="0 0 400 260" fill="none">
+        <path d="M120 0 C160 75, 250 55, 310 115 C355 160, 385 180, 400 185 L400 0 Z" fill="#173A73"/>
+        <path d="M85 0 C130 95, 235 80, 300 145 C345 190, 380 210, 400 215" stroke="#3B6EC2" stroke-width="3" fill="none"/>
+        <path d="M55 0 C95 85, 195 95, 265 155 C325 205, 365 225, 400 232 L400 185 C340 165, 270 110, 190 70 C145 48, 125 20, 115 0 Z" fill="#8BB2F0" opacity="0.55"/>
+      </svg>
+
+      <!-- Organic Bottom-Left & Bottom-Right Wavy Blobs -->
+      <svg class="absolute bottom-0 left-0 w-64 sm:w-80 h-28 pointer-events-none" viewBox="0 0 320 120" fill="none">
+        <path d="M0 35 C65 30, 110 75, 185 88 C235 96, 265 108, 280 120 L0 120 Z" fill="#173A73"/>
+        <path d="M0 15 C85 15, 135 65, 215 82 C255 90, 285 105, 305 120 L280 120 C245 92, 165 78, 95 55 C55 42, 25 38, 0 40 Z" fill="#8BB2F0" opacity="0.65"/>
+      </svg>
+
+      <svg class="absolute bottom-0 right-0 w-44 sm:w-60 h-28 pointer-events-none" viewBox="0 0 240 120" fill="none">
+        <path d="M240 25 C180 25, 135 65, 95 120 L240 120 Z" fill="#9EC0F5" opacity="0.65"/>
+      </svg>
+
+      <!-- Top Header Row: Main Heading "Graphic Designer" & "2026 Portfolio ->" -->
+      <div class="relative z-10 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-navyDeep tracking-tight">
+            Graphic Designer
+          </h1>
+          <span class="w-12 sm:w-16 h-[2.5px] bg-navyDeep rounded-full inline-block"></span>
+        </div>
+
+        <a href="#experience-services" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-white bg-navyDeep/85 hover:bg-navyDeep px-3.5 py-1.5 rounded-full backdrop-blur-sm transition">
+          <span>2026 Portfolio</span>
+          <span>→</span>
+        </a>
+      </div>
+
+      <!-- Center Oversized "portfolio" + Overlapping White Script "Laiba Anwar" -->
+      <div class="relative z-10 my-10 sm:my-14 md:my-16 flex flex-col items-center justify-center text-center select-none">
+        <!-- Sparkle Stars matching reference -->
+        <svg class="w-7 h-7 sm:w-9 sm:h-9 text-navyDeep absolute -top-6 right-[24%] sm:right-[30%]" viewBox="0 0 32 32" fill="currentColor">
+          <path d="M16 0 C17 11, 21 15, 32 16 C21 17, 17 21, 16 32 C15 21, 11 17, 0 16 C11 15, 15 11, 16 0 Z"/>
+        </svg>
+        <svg class="w-4 h-4 text-navyDeep absolute -top-8 right-[20%] sm:right-[27%]" viewBox="0 0 32 32" fill="currentColor">
+          <path d="M16 0 C17 11, 21 15, 32 16 C21 17, 17 21, 16 32 C15 21, 11 17, 0 16 C11 15, 15 11, 16 0 Z"/>
+        </svg>
+        <svg class="w-6 h-6 text-navyDeep absolute left-[6%] sm:left-[12%] top-1/2 -translate-y-1/2" viewBox="0 0 32 32" fill="currentColor">
+          <path d="M16 0 C17 11, 21 15, 32 16 C21 17, 17 21, 16 32 C15 21, 11 17, 0 16 C11 15, 15 11, 16 0 Z"/>
+        </svg>
+
+        <!-- Giant Bold "portfolio" -->
+        <div class="relative inline-block">
+          <span class="block font-extrabold text-navyDeep tracking-[-0.04em] leading-none text-[4.2rem] sm:text-[6.8rem] md:text-[8.8rem] lg:text-[10.5rem]">
+            portfolio
+          </span>
+
+          <!-- Overlapping White Cursive "Laiba Anwar" + Hand-drawn Heart -->
+          <div class="absolute inset-0 flex items-center justify-center translate-y-3 sm:translate-y-5">
+            <span class="font-script text-white hero-script-overlay text-4xl sm:text-6xl md:text-7xl lg:text-[5.2rem] whitespace-nowrap -rotate-3">
+              Laiba Anwar
+            </span>
+            <!-- White Hand-drawn Heart Doodle -->
+            <svg class="w-8 h-8 sm:w-11 sm:h-11 text-white ml-2 mt-4 drop-shadow" viewBox="0 0 40 40" fill="none">
+              <path d="M20 33 C12 26, 5 20, 7 13 C8.5 8, 14 8, 18 12 C19 13, 20 14.5, 20 14.5 C20 14.5, 21 13, 22 12 C26 8, 31.5 8, 33 13 C35 20, 28 26, 20 33 Z" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <p class="mt-6 text-xs sm:text-sm font-bold tracking-widest uppercase text-royalBlue">
+          Graphic Designing • Web Development • Teaching • BSCS
+        </p>
+      </div>
+
+      <!-- Bottom Contact & Credentials Strip (Matching reference's 4 circular icon badges with vertical dividers) -->
+      <div class="relative z-10 pt-2">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-0 bg-white/45 backdrop-blur-sm rounded-2xl p-3 sm:py-3.5 border border-white/70">
+          <!-- Item 1: Phone -->
+          <button onclick="copyText('03285597826', 'Phone Number')" class="flex items-center justify-center gap-2.5 px-3 py-1.5 sm:border-r border-navyDeep/25 hover:bg-white/50 rounded-xl sm:rounded-none transition cursor-pointer">
+            <span class="w-7 h-7 rounded-full bg-navyDeep text-white flex items-center justify-center text-xs shrink-0">📞</span>
+            <span class="text-xs sm:text-[13px] font-bold text-navyDeep">03285597826</span>
+          </button>
+
+          <!-- Item 2: Email -->
+          <button onclick="copyText('amjadanwar89890@gmail.com', 'Email Address')" class="flex items-center justify-center gap-2.5 px-3 py-1.5 lg:border-r border-navyDeep/25 hover:bg-white/50 rounded-xl sm:rounded-none transition cursor-pointer">
+            <span class="w-7 h-7 rounded-full bg-navyDeep text-white flex items-center justify-center text-xs shrink-0">✉️</span>
+            <span class="text-xs sm:text-[13px] font-bold text-navyDeep truncate">amjadanwar89890@gmail.com</span>
+          </button>
+
+          <!-- Item 3: Certification -->
+          <div class="flex items-center justify-center gap-2.5 px-3 py-1.5 sm:border-r border-navyDeep/25">
+            <span class="w-7 h-7 rounded-full bg-navyDeep text-white flex items-center justify-center text-xs font-extrabold shrink-0">🏅</span>
+            <span class="text-xs sm:text-[13px] font-bold text-navyDeep">COTHM Certified Designer</span>
+          </div>
+
+          <!-- Item 4: Education -->
+          <div class="flex items-center justify-center gap-2.5 px-3 py-1.5">
+            <span class="w-7 h-7 rounded-full bg-navyDeep text-white flex items-center justify-center text-xs shrink-0">🎓</span>
+            <span class="text-xs sm:text-[13px] font-bold text-navyDeep">BSCS Graduate</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 2 & 3: ABOUT ME & MY SKILLS (2-Column Presentation Cards)
+    ========================================================= -->
+    <section id="about-skills" class="grid lg:grid-cols-2 gap-7">
+
+      <!-- LEFT CARD: ABOUT ME -->
+      <div class="slide-card rounded-3xl p-6 sm:p-9 flex flex-col justify-between">
+        <!-- Bottom-left decorative wave -->
+        <svg class="absolute bottom-0 left-0 w-44 h-20 pointer-events-none" viewBox="0 0 180 80" fill="none">
+          <path d="M0 30 C55 25, 95 60, 155 80 L0 80 Z" fill="#9BBDF3" opacity="0.6"/>
+        </svg>
+
+        <div class="relative z-10 grid sm:grid-cols-12 gap-6 items-center">
+          <!-- Left Text Column -->
+          <div class="sm:col-span-7 space-y-3.5">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-navyDeep tracking-tight">About Me</h2>
+            <p class="text-xs sm:text-sm text-navyDeep/90 leading-relaxed font-medium">
+              Hi, I'm <strong>Laiba Anwar</strong>, a dedicated, creative, and hardworking Graphic Designer, Web Developer, and Educator with <strong>2 years of experience in Graphic Designing</strong> and <strong>1 year of experience in Teaching and Web Development</strong>.
+            </p>
+            <p class="text-xs sm:text-sm text-navyDeep/90 leading-relaxed font-medium">
+              Skilled in creating attractive visual designs, developing modern websites, and providing effective teaching. Proficient in Microsoft Office, Blender, C++, and Python with strong communication and problem-solving abilities.
+            </p>
+
+            <!-- Handwritten Cursive Tagline matching reference -->
+            <div class="pt-1">
+              <p class="font-hand text-2xl sm:text-3xl font-bold text-royalBlue -rotate-2 inline-block">
+                Let's create something amazing!
+              </p>
+              <svg class="w-36 h-3 text-royalBlue -mt-1" viewBox="0 0 140 12" fill="none">
+                <path d="M2 8 Q70 2 138 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right Organic Frame Portrait / Designer Crest + Doodle Hearts -->
+          <div class="sm:col-span-5 flex flex-col items-center relative">
+            <!-- Hand-drawn Hearts Doodle -->
+            <svg class="w-9 h-9 text-navyDeep self-start -mb-2 ml-2" viewBox="0 0 40 40" fill="none">
+              <path d="M16 26 C10 21, 5 16, 7 11 C8.5 7, 13 8, 16 12 C19 8, 23.5 7, 25 11 C27 16, 22 21, 16 26 Z" stroke="currentColor" stroke-width="2.2"/>
+              <path d="M30 16 C27 13, 25 10, 26 8 C27 6, 29 6.5, 30 8.5 C31 6.5, 33 6, 34 8 C35 10, 33 13, 30 16 Z" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+
+            <!-- Arch Frame matching reference -->
+            <div class="w-40 h-48 sm:w-44 sm:h-52 rounded-t-full rounded-b-2xl bg-gradient-to-b from-[#D2B69C] to-[#B79476] p-2 border-4 border-white shadow-lg flex flex-col items-center justify-center text-center relative overflow-hidden">
+              <div class="w-full h-full rounded-t-full rounded-b-xl bg-navyDeep/95 text-white flex flex-col items-center justify-center p-3">
+                <span class="w-14 h-14 rounded-full bg-white text-navyDeep font-extrabold text-xl flex items-center justify-center shadow-md mb-2">
+                  LA
+                </span>
+                <span class="font-extrabold text-xs tracking-wide uppercase">Laiba Anwar</span>
+                <span class="text-[10px] text-sky-200 mt-0.5">Graphic Designer</span>
+                <span class="mt-2 px-2.5 py-0.5 rounded-full bg-skyAccent/25 text-[10px] font-semibold text-sky-100">
+                  COTHM Certified
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Personal Strengths & Languages Pills -->
+        <div class="relative z-10 mt-6 pt-4 border-t border-navyDeep/15 space-y-2.5">
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-full bg-white/75 text-navyDeep text-[11px] font-bold">✦ Creative & Innovative</span>
+            <span class="px-2.5 py-1 rounded-full bg-white/75 text-navyDeep text-[11px] font-bold">✦ Quick Learner</span>
+            <span class="px-2.5 py-1 rounded-full bg-white/75 text-navyDeep text-[11px] font-bold">✦ Hardworking</span>
+            <span class="px-2.5 py-1 rounded-full bg-white/75 text-navyDeep text-[11px] font-bold">✦ Teamwork & Leadership</span>
+            <span class="px-2.5 py-1 rounded-full bg-white/75 text-navyDeep text-[11px] font-bold">✦ Time Management</span>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-bold text-royalBlue">
+            <span>Languages:</span>
+            <span class="px-2.5 py-0.5 rounded-md bg-navyDeep text-white text-[11px]">English</span>
+            <span class="px-2.5 py-0.5 rounded-md bg-navyDeep text-white text-[11px]">Urdu</span>
+            <span class="px-2.5 py-0.5 rounded-md bg-royalBlue text-white text-[11px]">C++</span>
+            <span class="px-2.5 py-0.5 rounded-md bg-royalBlue text-white text-[11px]">Python</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT CARD: MY SKILLS (Circular Badges + "Design / Create / Inspire") -->
+      <div class="slide-card rounded-3xl p-6 sm:p-9 flex flex-col justify-between">
+        <!-- Bottom-right decorative dark navy wave -->
+        <svg class="absolute bottom-0 right-0 w-44 h-24 pointer-events-none" viewBox="0 0 180 95" fill="none">
+          <path d="M180 15 C120 15, 85 55, 55 95 L180 95 Z" fill="#173A73"/>
+          <path d="M180 0 C110 5, 70 48, 35 95 L55 95 C85 55, 120 15, 180 15 Z" fill="#8BB2F0" opacity="0.65"/>
+        </svg>
+
+        <div class="relative z-10">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-navyDeep tracking-tight mb-6">My Skills</h2>
+
+          <div class="grid sm:grid-cols-12 gap-5 items-center">
+            <!-- 6 Circular Skill Badges (3x2 grid matching Adobe badges layout in reference) -->
+            <div class="sm:col-span-8 grid grid-cols-3 gap-4 sm:border-r border-navyDeep/20 sm:pr-4">
+              <!-- Skill 1: Graphic Designing -->
+              <div class="flex flex-col items-center text-center">
+                <div class="w-14 h-14 rounded-full bg-[#091E3E] text-[#4DA3FF] border-2 border-[#4DA3FF]/40 flex items-center justify-center font-extrabold text-base shadow-md">
+                  Gd
+                </div>
+                <span class="text-[11px] font-bold text-navyDeep mt-2 leading-tight">Graphic<br/>Designing</span>
+              </div>
+
+              <!-- Skill 2: Blender 3D -->
+              <div class="flex flex-col items-center text-center">
+                <div class="w-14 h-14 rounded-full bg-[#331800] text-[#FF9A00] border-2 border-[#FF9A00]/40 flex items-center justify-center font-extrabold text-base shadow-md">
+                  Bl
+                </div>
+                <span class="text-[11px] font-bold text-navyDeep mt-2 leading-tight">Blender<br/>3D Design</span>
+              </div>
+
+              <!-- Skill 3: Web Development -->
+              <div class="flex flex-col items-center text-center">
+                <div class="w-14 h-14 rounded-full bg-white text-navyDeep border-2 border-navyDeep/15 flex items-center justify-center font-extrabold text-base shadow-md">
+                  &lt;/&gt;
+                </div>
+                <span class="text-[11px] font-bold text-navyDeep mt-2 leading-tight">Web<br/>Development</span>
+              </div>
+
+              <!-- Skill 4: MS Office -->
+              <div class="flex flex-col items-center text-center">
+                <div class="w-14 h-14 rounded-full bg-gradient-to-tr from-[#2B579A] via-[#217346] to-[#D24726] text-white flex items-center justify-center font-extrabold text-sm shadow-md">
+                  MS
+                </div>
+                <span class="text-[11px] font-bold text-navyDeep mt-2 leading-tight">Word, Excel<br/>PowerPoint</span>
+              </div>
+
+              <!-- Skill 5: Python & C++ -->
+              <div class="flex flex-col items-center text-center">
+                <div class="w-14 h-14 rounded-full bg-[#3B0722] text-[#FF5C93] border-2 border-[#FF5C93]/40 flex items-center justify-center font-extrabold text-base shadow-md">
+                  Py
+                </div>
+                <span class="text-[11px] font-bold text-navyDeep mt-2 leading-tight">Python &<br/>C++</span>
+              </div>
+
+              <!-- Skill 6: Teaching -->
+              <div class="flex flex-col items-center text-center">
+                <div class="w-14 h-14 rounded-full bg-[#100B3B] text-[#9D94FF] border-2 border-[#9D94FF]/40 flex items-center justify-center font-extrabold text-base shadow-md">
+                  Ed
+                </div>
+                <span class="text-[11px] font-bold text-navyDeep mt-2 leading-tight">Professional<br/>Teaching</span>
+              </div>
+            </div>
+
+            <!-- Right Stacked Slogan: "Design / Create / Inspire" matching reference -->
+            <div class="sm:col-span-4 flex flex-col items-start justify-center pl-1 relative">
+              <svg class="w-6 h-6 text-navyDeep self-end mb-1" viewBox="0 0 32 32" fill="currentColor">
+                <path d="M16 0 C17 11, 21 15, 32 16 C21 17, 17 21, 16 32 C15 21, 11 17, 0 16 C11 15, 15 11, 16 0 Z"/>
+              </svg>
+              <div class="text-2xl sm:text-[1.65rem] font-extrabold text-navyDeep leading-tight tracking-tight">
+                <div>Design</div>
+                <div>Create</div>
+                <div>Inspire</div>
+              </div>
+              <svg class="w-24 h-3 text-royalBlue mt-1.5" viewBox="0 0 100 12" fill="none">
+                <path d="M2 8 Q50 2 98 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Technical Highlights Footer -->
+        <div class="relative z-10 mt-6 pt-4 border-t border-navyDeep/15 flex flex-wrap gap-2 text-[11px] font-bold text-navyDeep">
+          <span class="px-3 py-1 rounded-lg bg-white/70">Software Engineering</span>
+          <span class="px-3 py-1 rounded-lg bg-white/70">Social Media Branding</span>
+          <span class="px-3 py-1 rounded-lg bg-white/70">Basic Computer Operations</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 5 & 6: EXPERIENCE & EDUCATION + SERVICES
+    ========================================================= -->
+    <section id="experience-services" class="grid lg:grid-cols-2 gap-7">
+
+      <!-- LEFT CARD: EXPERIENCE & EDUCATION (Timeline matching reference) -->
+      <div class="slide-card rounded-3xl p-6 sm:p-9">
+        <div class="flex items-center gap-3 mb-6">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-navyDeep tracking-tight">Experience & Education</h2>
+          <span class="w-10 h-[2.5px] bg-navyDeep rounded-full inline-block"></span>
+        </div>
+
+        <!-- Vertical Blue Timeline -->
+        <div class="relative pl-6 space-y-5 before:content-[''] before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-[2.5px] before:bg-royalBlue">
+
+          <!-- Experience 1 -->
+          <div class="relative">
+            <span class="absolute -left-6 top-1.5 w-4 h-4 rounded-full bg-royalBlue border-2 border-white shadow"></span>
+            <h3 class="font-extrabold text-sm sm:text-base text-navyDeep">Graphic Designer</h3>
+            <p class="text-xs font-bold text-royalBlue">2 Years of Experience</p>
+            <p class="text-xs text-navyDeep/85 mt-1 leading-relaxed">
+              Created high-impact social media creatives, promotional food & automotive posters, brand visuals, and marketing campaigns.
+            </p>
+          </div>
+
+          <!-- Experience 2 -->
+          <div class="relative">
+            <span class="absolute -left-6 top-1.5 w-4 h-4 rounded-full bg-royalBlue border-2 border-white shadow"></span>
+            <h3 class="font-extrabold text-sm sm:text-base text-navyDeep">Web Developer</h3>
+            <p class="text-xs font-bold text-royalBlue">1 Year of Experience</p>
+            <p class="text-xs text-navyDeep/85 mt-1 leading-relaxed">
+              Developed clean, responsive websites using modern web technologies, C++, Python, and software engineering principles.
+            </p>
+          </div>
+
+          <!-- Experience 3 -->
+          <div class="relative">
+            <span class="absolute -left-6 top-1.5 w-4 h-4 rounded-full bg-royalBlue border-2 border-white shadow"></span>
+            <h3 class="font-extrabold text-sm sm:text-base text-navyDeep">Professional Teacher</h3>
+            <p class="text-xs font-bold text-royalBlue">1 Year of Experience</p>
+            <p class="text-xs text-navyDeep/85 mt-1 leading-relaxed">
+              Delivered structured computer science and IT instruction with strong communication and mentorship.
+            </p>
+          </div>
+
+          <!-- Education & Certification Summary -->
+          <div class="relative pt-1">
+            <span class="absolute -left-6 top-2.5 w-4 h-4 rounded-full bg-navyDeep border-2 border-white shadow"></span>
+            <h3 class="font-extrabold text-sm sm:text-base text-navyDeep">Academic Qualifications & Certification</h3>
+            <ul class="text-xs text-navyDeep/90 mt-1.5 space-y-1 font-medium">
+              <li>• <strong>BSCS:</strong> Bachelor of Science in Computer Science</li>
+              <li>• <strong>Intermediate (FSc):</strong> Punjab College</li>
+              <li>• <strong>Matriculation:</strong> Scholar Public School</li>
+              <li>• <strong>Certificate:</strong> Graphic Designer Student — COTHM</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- RIGHT CARD: SERVICES (4 Rounded Light-Blue Cards matching reference) -->
+      <div class="slide-card rounded-3xl p-6 sm:p-9 flex flex-col justify-between">
+        <!-- Bottom-left subtle wave -->
+        <svg class="absolute bottom-0 left-0 w-44 h-20 pointer-events-none" viewBox="0 0 180 80" fill="none">
+          <path d="M0 30 C55 25, 95 60, 155 80 L0 80 Z" fill="#173A73"/>
+          <path d="M0 15 C65 12, 105 52, 170 80 L155 80 C95 60, 55 25, 0 30 Z" fill="#8BB2F0" opacity="0.75"/>
+        </svg>
+
+        <div class="relative z-10">
+          <div class="flex items-center justify-between mb-6">
+            <div class="flex items-center gap-3">
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-navyDeep tracking-tight">Services</h2>
+              <span class="w-12 h-[2.5px] bg-navyDeep rounded-full inline-block"></span>
+            </div>
+            <svg class="w-6 h-6 text-navyDeep" viewBox="0 0 28 28" fill="none">
+              <path d="M6 18 L2 10 M14 14 L14 4 M22 18 L26 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <!-- 4 Service Cards Grid matching reference's 4 rounded boxes -->
+          <div class="grid grid-cols-2 sm:grid-cols-2 gap-4">
+            <!-- Service 1: Brand & Poster Design -->
+            <div class="bg-[#C9DDFD] border border-white/80 rounded-2xl p-5 flex flex-col items-center text-center shadow-sm hover:shadow-md transition">
+              <div class="w-12 h-12 rounded-xl bg-navyDeep text-white flex items-center justify-center mb-3 shadow">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+              </div>
+              <h3 class="font-extrabold text-sm text-navyDeep">Brand & Poster Design</h3>
+              <p class="text-[11px] text-navyDeep/80 mt-1">Promotional flyers, product ads & visual branding</p>
+            </div>
+
+            <!-- Service 2: Social Media Design -->
+            <div class="bg-[#C9DDFD] border border-white/80 rounded-2xl p-5 flex flex-col items-center text-center shadow-sm hover:shadow-md transition">
+              <div class="w-12 h-12 rounded-xl bg-navyDeep text-white flex items-center justify-center mb-3 shadow">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              </div>
+              <h3 class="font-extrabold text-sm text-navyDeep">Social Media Design</h3>
+              <p class="text-[11px] text-navyDeep/80 mt-1">Scroll-stopping Instagram & campaign posts</p>
+            </div>
+
+            <!-- Service 3: Web Development -->
+            <div class="bg-[#C9DDFD] border border-white/80 rounded-2xl p-5 flex flex-col items-center text-center shadow-sm hover:shadow-md transition">
+              <div class="w-12 h-12 rounded-xl bg-navyDeep text-white flex items-center justify-center mb-3 shadow">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+              </div>
+              <h3 class="font-extrabold text-sm text-navyDeep">Web Development</h3>
+              <p class="text-[11px] text-navyDeep/80 mt-1">Clean, responsive websites & modern interfaces</p>
+            </div>
+
+            <!-- Service 4: 3D & IT Training -->
+            <div class="bg-[#C9DDFD] border border-white/80 rounded-2xl p-5 flex flex-col items-center text-center shadow-sm hover:shadow-md transition">
+              <div class="w-12 h-12 rounded-xl bg-navyDeep text-white flex items-center justify-center mb-3 shadow">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+              </div>
+              <h3 class="font-extrabold text-sm text-navyDeep">3D & IT Teaching</h3>
+              <p class="text-[11px] text-navyDeep/80 mt-1">Blender 3D visuals, MS Office & CS instruction</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative z-10 mt-6 text-right">
+          <span class="text-xs font-bold text-royalBlue">Ready for Full-Time, Part-Time & Freelance Roles</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLIDE 7: LET'S WORK TOGETHER! (Footer CTA Card matching reference)
+    ========================================================= -->
+    <section id="contact" class="slide-card rounded-3xl p-6 sm:p-10 md:p-12">
+      <!-- Bottom-right dark navy wave + white heart doodle matching reference -->
+      <svg class="absolute bottom-0 right-0 w-56 sm:w-72 h-28 pointer-events-none" viewBox="0 0 280 110" fill="none">
+        <path d="M280 20 C205 20, 155 60, 110 110 L280 110 Z" fill="#173A73"/>
+        <path d="M280 0 C190 5, 135 52, 85 110 L110 110 C155 60, 205 20, 280 20 Z" fill="#8BB2F0" opacity="0.7"/>
+        <!-- White Heart Outline -->
+        <path d="M225 90 C217 83, 211 77, 213 70 C214.5 65, 220 65, 224 69 C225 70, 225 71, 225 71 C225 71, 225 70, 226 69 C230 65, 235.5 65, 237 70 C239 77, 233 83, 225 90 Z" stroke="#FFFFFF" stroke-width="2.4" fill="none"/>
+      </svg>
+
+      <div class="relative z-10 grid lg:grid-cols-12 gap-8 items-center">
+        <!-- Left Headline: "Let's Work Together!" -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="inline-block">
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-navyDeep leading-tight tracking-tight">
+              Let's Work<br/>
+              <span class="text-royalBlue">Together!</span>
+            </h2>
+            <!-- Hand-drawn swoosh + sparkle under "Together!" -->
+            <div class="flex items-center gap-2 mt-1">
+              <svg class="w-44 h-4 text-royalBlue" viewBox="0 0 180 16" fill="none">
+                <path d="M2 12 Q85 2 176 9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              <svg class="w-5 h-5 text-navyDeep" viewBox="0 0 32 32" fill="currentColor">
+                <path d="M16 0 C17 11, 21 15, 32 16 C21 17, 17 21, 16 32 C15 21, 11 17, 0 16 C11 15, 15 11, 16 0 Z"/>
+              </svg>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm text-navyDeep/85 font-medium leading-relaxed">
+            Looking for a dedicated Graphic Designer, Web Developer, or Computer Educator? Reach out directly via phone, email, or send a quick message.
+          </p>
+
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <button onclick="openCvModal()" class="px-4 py-2.5 rounded-xl bg-navyDeep hover:bg-royalBlue text-white text-xs font-bold shadow transition cursor-pointer">
+              📄 View Printable CV
+            </button>
+            <button onclick="copyText('03285597826', 'Phone Number')" class="px-4 py-2.5 rounded-xl bg-white/80 hover:bg-white text-navyDeep text-xs font-bold border border-navyDeep/15 transition cursor-pointer">
+              📋 Copy Phone
+            </button>
+          </div>
+        </div>
+
+        <!-- Middle Vertical Divider + Direct Contact Details (matching reference) -->
+        <div class="lg:col-span-3 lg:border-l lg:border-r border-navyDeep/25 lg:px-6 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-navyDeep text-white flex items-center justify-center text-xs shrink-0">📞</span>
+            <div>
+              <span class="text-[10px] uppercase font-bold text-royalBlue block">Phone / WhatsApp</span>
+              <a href="tel:03285597826" class="text-xs sm:text-sm font-extrabold text-navyDeep hover:underline">03285597826</a>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-navyDeep text-white flex items-center justify-center text-xs shrink-0">✉️</span>
+            <div class="min-w-0">
+              <span class="text-[10px] uppercase font-bold text-royalBlue block">Email</span>
+              <a href="mailto:amjadanwar89890@gmail.com" class="text-xs font-extrabold text-navyDeep hover:underline break-all">amjadanwar89890@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-navyDeep text-white flex items-center justify-center text-xs shrink-0">📜</span>
+            <div>
+              <span class="text-[10px] uppercase font-bold text-royalBlue block">Reference</span>
+              <span class="text-xs font-extrabold text-navyDeep">Available upon request</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Quick Message Form -->
+        <div class="lg:col-span-4 bg-white/65 backdrop-blur-sm rounded-2xl p-4 sm:p-5 border border-white/80">
+          <h3 class="font-extrabold text-sm text-navyDeep mb-3">Quick Job Inquiry</h3>
+          <form onsubmit="handleQuickInquiry(event)" class="space-y-2.5">
+            <input type="text" id="recruiterName" required placeholder="Your Name / Company" class="w-full px-3.5 py-2 rounded-xl bg-white border border-navyDeep/15 text-xs text-navyDeep placeholder-navyDeep/45 focus:outline-none focus:border-royalBlue" />
+            <input type="email" id="recruiterEmail" required placeholder="Your Email Address" class="w-full px-3.5 py-2 rounded-xl bg-white border border-navyDeep/15 text-xs text-navyDeep placeholder-navyDeep/45 focus:outline-none focus:border-royalBlue" />
+            <textarea id="recruiterMsg" rows="2" required placeholder="Role details or message..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-navyDeep/15 text-xs text-navyDeep placeholder-navyDeep/45 focus:outline-none focus:border-royalBlue"></textarea>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-navyDeep hover:bg-royalBlue text-white text-xs font-bold transition cursor-pointer">
+              Send Message →
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Bottom "THANK YOU FOR WATCHING ♥" matching reference -->
+      <div class="relative z-10 mt-8 pt-4 text-center">
+        <p class="text-[11px] sm:text-xs font-extrabold tracking-[0.25em] text-navyDeep uppercase">
+          THANK YOU FOR WATCHING <span class="text-royalBlue">♥</span>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       TOAST NOTIFICATION (No alert())
+  ========================================================= -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-navyDeep text-white px-5 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2.5">
+      <span>✓</span>
+      <span id="toastText">Copied!</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FULL-SIZE POSTER LIGHTBOX MODAL (Inspect Exact Artwork)
+  ========================================================= -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navyDeep/85 backdrop-blur-md">
+    <div class="slide-card rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto p-5 sm:p-8 relative">
+      <button onclick="closeLightbox()" aria-label="Close" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-navyDeep text-white hover:bg-royalBlue flex items-center justify-center font-bold cursor-pointer z-20">
+        ✕
+      </button>
+
+      <div class="grid md:grid-cols-12 gap-6 items-center">
+        <div class="md:col-span-6 bg-white rounded-2xl p-2 shadow-lg flex items-center justify-center">
+          <img id="lightboxImg" src="" alt="Portfolio Artwork" class="max-h-[68vh] w-auto object-contain rounded-xl" />
+        </div>
+
+        <div class="md:col-span-6 space-y-4">
+          <span id="lightboxTag" class="inline-block px-3 py-1 rounded-full bg-navyDeep text-white text-xs font-bold">
+            Category
+          </span>
+          <h3 id="lightboxTitle" class="text-2xl font-extrabold text-navyDeep leading-snug">
+            Title
+          </h3>
+          <p id="lightboxDesc" class="text-xs sm:text-sm text-navyDeep/85 leading-relaxed font-medium">
+            Description
+          </p>
+
+          <div class="pt-3 border-t border-navyDeep/15 space-y-2">
+            <p class="text-[11px] font-bold text-royalBlue">
+              Original Artwork File: <span id="lightboxFilename" class="font-mono text-navyDeep"></span>
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <label class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-slideSoft border border-navyDeep/20 text-navyDeep text-xs font-bold cursor-pointer transition">
+                <span>📂 Replace Artwork (Auto-Saved)</span>
+                <input type="file" accept="image/*" class="hidden" onchange="replaceWorkImage(event)" />
+              </label>
+              <button onclick="resetSingleWork()" class="px-3.5 py-2 rounded-xl bg-navyDeep/10 hover:bg-navyDeep/20 text-navyDeep text-xs font-bold cursor-pointer transition">
+                ↺ Restore Original Poster
+              </button>
+            </div>
+      <div class="bg-navyDeep text-white px-5 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2.5">
+        <span>✓</span>
+        <span id="toastText">Copied!</span>
+      </div>
+    </div>
+
+  <!-- =========================================================
+       PRINTABLE CV MODAL
+  ========================================================= -->
+  <div id="cvModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navyDeep/85 backdrop-blur-md">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-10 relative text-navyDeep shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-4 mb-5">
+        <div>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-navyDeep">LAIBA ANWAR</h3>
+          <p class="text-xs sm:text-sm font-bold text-royalBlue mt-0.5">Graphic Designer • Web Developer • Educator</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-navyDeep text-white text-xs font-bold hover:bg-royalBlue cursor-pointer">
+            🖨️ Print / Save PDF
+          </button>
+          <button onclick="closeCvModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-navyDeep font-bold flex items-center justify-center cursor-pointer">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-4 text-xs sm:text-sm">
+        <div class="flex flex-wrap gap-4 p-3 rounded-xl bg-slideBg font-bold">
+          <span>📞 Phone: 03285597826</span>
+          <span>✉️ Email: amjadanwar89890@gmail.com</span>
+        </div>
+
+        <div>
+          <h4 class="font-extrabold text-royalBlue uppercase text-xs tracking-wider mb-1">Professional Summary</h4>
+          <p class="leading-relaxed">A dedicated, creative, and hardworking professional with experience in Teaching, Graphic Designing, and Web Development. Having 2 years of experience in Graphic Designing and 1 year of experience in Teaching and Web Development. Skilled in creating attractive designs, developing websites, and providing effective teaching. Proficient in Microsoft Office, Blender, C++, and Python. A quick learner with strong communication, creativity, and problem-solving abilities.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <h4 class="font-extrabold text-royalBlue uppercase text-xs tracking-wider mb-1">Education</h4>
+            <ul class="space-y-1 list-disc list-inside">
+              <li><strong>BSCS:</strong> Bachelor of Science in Computer Science</li>
+              <li><strong>Intermediate (FSc):</strong> Punjab College</li>
+              <li><strong>Matriculation:</strong> Scholar Public School</li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-extrabold text-royalBlue uppercase text-xs tracking-wider mb-1">Professional Experience</h4>
+            <ul class="space-y-1 list-disc list-inside">
+              <li><strong>Graphic Designing:</strong> 2 Years of Experience</li>
+              <li><strong>Teaching:</strong> 1 Year of Experience</li>
+              <li><strong>Web Development:</strong> 1 Year of Experience</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <h4 class="font-extrabold text-royalBlue uppercase text-xs tracking-wider mb-1">Skills & Technical Tools</h4>
+            <p>Web Development, Graphic Designing, Software Engineering, Professional Teaching, Microsoft Word, Microsoft Excel, Microsoft PowerPoint, Blender, C++, Python, Basic Computer Operations.</p>
+          </div>
+          <div>
+            <h4 class="font-extrabold text-royalBlue uppercase text-xs tracking-wider mb-1">Certifications & Languages</h4>
+            <p><strong>Certificate:</strong> Graphic Designer Student – COTHM</p>
+            <p class="mt-1"><strong>Languages:</strong> English, Urdu, C++, Python</p>
+            <p class="mt-1"><strong>Reference:</strong> Available upon request.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: CV INTERACTIONS & CLIPBOARD UTILITIES
+  ========================================================= -->
+  <script>
+    function openCvModal() {
+      const modal = document.getElementById('cvModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCvModal() {
+      const modal = document.getElementById('cvModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+
+    function copyText(text, label) {
+      const input = document.createElement('input');
+      input.value = text;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand('copy');
+      document.body.removeChild(input);
+      showToast(`${label} (${text}) copied!`);
+    }
+
+    function handleQuickInquiry(e) {
+      e.preventDefault();
+      const name = document.getElementById('recruiterName').value.trim();
+      showToast(`Thank you ${name}! Your message for Laiba Anwar is ready.`);
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
